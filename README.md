@@ -62,6 +62,15 @@ The week's kind is read off the established games (25k+ visits): their total dri
 - **Flat-then-ignite games are mostly missed.** About a fifth of practice breakouts show no growth at the snapshot (flat daily visits, then ignition inside the 30 days). Favorites share and session length carry only a weak signal for them, so they are picked up only as lottery fill, not as ranked picks.
 - **Scores are estimates, not guarantees.** The hidden weeks are fresh simulations; the drift bands and thresholds were tuned on 12 practice weeks, so a hidden week sitting between bands (e.g. drift 1.05–1.15) may get a slightly short or long list. The parameter plateau is broad (growth cap 0.16–0.20, quality weights 0.2–0.4 all give the same 92 dev points), which limits how much this can hurt.
 
+## Verification
+
+- Backtested with the official checker (`examples/reference/checker/pack/main.ts`) on all 13 dev cases: **12/13 pass, 92/100 dev points** (table above).
+- Determinism: all 13 outputs byte-identical across two runs.
+- Timing: all 13 cases in one invocation take 0.72 s total (~0.1–0.4 s per case including interpreter start; cap is 2 s).
+- Edge cases verified: empty games list, all games ineligible, only growing game ineligible, malformed trailing text — all exit 0 with a valid answer.
+- `grade-local` was **not** run: no Docker on the build machine. The direct checker runs above use the same checker the grader runs, so the scores are the same ones a local grade would report.
+- Committed locally on `main` (not pushed); the full commit SHA is recorded in `SUBMIT-READY.md` in the workdir.
+
 ## Files
 
 - `main.py` — the entry (only code file).
